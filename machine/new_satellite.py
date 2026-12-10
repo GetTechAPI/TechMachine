@@ -20,7 +20,8 @@ from pathlib import Path
 TEMPLATE = Path(__file__).with_name("satellite_template")
 PLACEHOLDER = re.compile(r"\{\{(\w+)\}\}")
 # Template files stored under a name git or pytest would otherwise act on.
-RENAMES = {"gitignore": ".gitignore", "tests_test_validate.py": "tests/test_validate.py"}
+RENAMES = {"gitignore": ".gitignore", "editorconfig": ".editorconfig",
+           "gitattributes": ".gitattributes", "tests_test_validate.py": "tests/test_validate.py"}
 
 
 def parse_range(text: str) -> tuple[str, float, float]:
@@ -61,7 +62,7 @@ def scaffold(out: Path, values: dict[str, str]) -> list[Path]:
         rel = source.relative_to(TEMPLATE).as_posix()
         target = out / RENAMES.get(rel, rel)
         target.parent.mkdir(parents=True, exist_ok=True)
-        if source.suffix in {".py", ".md", ".toml", ".yml", ".html", ""} or source.name == "gitignore":
+        if source.suffix in {".py", ".md", ".toml", ".yml", ".html", ""}:
             target.write_text(render(source.read_text(encoding="utf-8"), values),
                               encoding="utf-8", newline="\n")
         else:
@@ -109,6 +110,8 @@ to count this catalog; there is deliberately no listing of every record.
 
 `develop` is the default branch; `main` is the released state and deploys the
 site. Pull requests target `develop`; a release is a PR from `develop` to `main`.
+Pull requests are opened by hand. Nothing here runs on a schedule, and no
+workflow opens, approves or merges one.
 """
 
 

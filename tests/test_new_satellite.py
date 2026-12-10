@@ -30,6 +30,8 @@ EXPECTED_FILES = [
     ".github/workflows/deploy-pages.yml",
     ".github/workflows/final-check.yml",
     ".github/workflows/validate-data.yml",
+    ".editorconfig",
+    ".gitattributes",
     ".gitignore",
     "DATA_LICENSE.md",
     "LICENSE",
@@ -54,6 +56,9 @@ def test_generated_metadata_is_filled_in(generated: Path):
     assert "* @Seungpyo1007" in (generated / ".github" / "CODEOWNERS").read_text(encoding="utf-8")
     template = (generated / ".github" / "pull_request_template.md").read_text(encoding="utf-8")
     assert "data(demo):" in template and "{{" not in template
+    assert "root = true" in (generated / ".editorconfig").read_text(encoding="utf-8")
+    assert "* text=auto eol=lf" in (generated / ".gitattributes").read_text(encoding="utf-8")
+    assert ".pytest_cache/" in (generated / ".gitignore").read_text(encoding="utf-8")
 
 
 def test_no_placeholder_survives(generated: Path):

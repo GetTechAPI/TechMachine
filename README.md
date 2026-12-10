@@ -74,9 +74,9 @@ then leaves **one** comment with the verdict; adding the label again edits it.
 
 The check job runs the PR's code with no secrets and a read-only token. Only
 the comment job sees `TECHENGINEBOT_TOKEN`, and it posts nothing unless that is
-a fine-grained token belonging to TechEngineBot. This is the only thing the
-bot account does here: it speaks when a person asks, once per PR. Same design
-as TechAPI's final check.
+a fine-grained token belonging to TechEngineBot. This is the only thing a
+workflow does with the bot account: it speaks when a person asks, once per
+PR. Same design as TechAPI's final check.
 
 ## Satellite repositories
 
@@ -103,6 +103,8 @@ python -m machine.new_satellite --repo game-catalog --category game \
 .github/workflows/validate-data.yml   # validator + tests on PRs and pushes to develop/main
 .github/workflows/deploy-pages.yml    # builds and publishes the site from main
 .github/workflows/final-check.yml     # the label-triggered check and TechEngineBot's comment
+.editorconfig                         # UTF-8, LF, final newline; the satellites' indent sizes
+.gitattributes                        # every text file stored with LF
 .gitignore
 DATA_LICENSE.md                       # CC BY-SA 4.0 for the records
 LICENSE                               # MIT for the code
@@ -153,6 +155,11 @@ so it is left to a person; the same list is printed after generating.
 
 `develop` is the default branch; `main` is the released state. Pull requests
 target `develop`.
+
+Pull requests are opened by hand. The maintainer's are opened from the
+TechEngineBot account with `gh pr create`, after the maintainer has pushed
+the branch; no workflow opens, approves or merges a pull request, here or in
+a generated satellite (`tests/test_no_automation.py`).
 
 ## License
 
