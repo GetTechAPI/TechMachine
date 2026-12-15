@@ -1,0 +1,17 @@
+# {{title}}
+
+> {{description}} Open data from GetTechAPI: one JSON record per {{category}}, under CC BY-SA 4.0.
+
+The records live in the GitHub repository; this site publishes counts only.
+No key is needed. Please cache responses.
+
+## Data
+
+- [summary.json](https://gettechapi.github.io/{{repo}}/summary.json): record count, `version` and the time it was built
+- [history.json](https://gettechapi.github.io/{{repo}}/history.json): the record count after each data commit
+- [Repository](https://github.com/GetTechAPI/{{repo}}): records under `data/{{category}}/<bucket>/<slug>.json`
+
+## Rules
+
+- [VERSIONING.md](https://github.com/GetTechAPI/{{repo}}/blob/main/VERSIONING.md): what stays stable between releases
+- [DATA_LICENSE.md](https://github.com/GetTechAPI/{{repo}}/blob/main/DATA_LICENSE.md): attribution line for the data
