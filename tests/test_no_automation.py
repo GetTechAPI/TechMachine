@@ -27,6 +27,7 @@ FORBIDDEN = {
     "an API call that opens, approves or merges a pull request, or opens an issue": re.compile(
         r"\bpulls\.(?:create|merge|createReview)\b|\bissues\.create\b(?!Comment)"),
     "an action that opens a pull request": re.compile(r"create-pull-request", re.IGNORECASE),
+    "a call to the label tool, which writes when asked": re.compile(r"machine[./]labels"),
 }
 
 
@@ -54,6 +55,7 @@ def test_the_rule_catches_each_kind_of_automation():
     assert len(automation("            await github.rest.pulls.create({ owner, repo })\n")) == 1
     assert len(automation("            await github.rest.issues.create({ owner, repo })\n")) == 1
     assert len(automation("      - uses: peter-evans/create-pull-request@v7\n")) == 1
+    assert len(automation("      run: python -m machine.labels --repo o/r --apply\n")) == 1
 
 
 def test_the_rule_allows_what_the_workflows_do():

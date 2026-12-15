@@ -2,57 +2,95 @@
   "repos": [
     {
       "name": "GetTechAPI/TechAPI",
+      "default_branch": "develop",
       "branches": [
         "develop",
         "main"
       ],
       "allowed_secrets": [
         "TECHENGINEBOT_TOKEN"
-      ]
+      ],
+      "release": {
+        "kind": "data",
+        "branch": "main"
+      }
     },
     {
       "name": "GetTechAPI/TechEngine",
+      "default_branch": "main",
       "branches": [
         "main"
       ],
       "allowed_secrets": [
         "TECHENGINEBOT_TOKEN"
-      ]
+      ],
+      "release": {
+        "kind": "code",
+        "branch": "main"
+      }
     },
     {
       "name": "GetTechAPI/game-catalog",
+      "default_branch": "develop",
       "branches": [
         "develop",
         "main"
       ],
       "allowed_secrets": [
         "TECHENGINEBOT_TOKEN"
-      ]
+      ],
+      "release": {
+        "kind": "data",
+        "branch": "main"
+      }
     },
     {
       "name": "GetTechAPI/cpu-engineering-samples",
+      "default_branch": "develop",
       "branches": [
         "develop",
         "main"
       ],
       "allowed_secrets": [
         "TECHENGINEBOT_TOKEN"
-      ]
+      ],
+      "release": {
+        "kind": "data",
+        "branch": "main"
+      }
     },
     {
       "name": "GetTechAPI/.github",
+      "default_branch": "main",
       "branches": [
         "main"
+      ],
+      "required_files": [
+        "README",
+        "LICENSE",
+        "CODEOWNERS"
       ]
     },
     {
       "name": "GetTechAPI/TechMachine",
+      "default_branch": "develop",
       "branches": [
         "develop",
         "main"
       ],
       "allowed_secrets": [
         "TECHENGINEBOT_TOKEN"
+      ],
+      "release": {
+        "kind": "code",
+        "branch": "main"
+      }
+    },
+    {
+      "name": "GetTechAPI/GetTechAPI.github.io",
+      "default_branch": "main",
+      "branches": [
+        "main"
       ]
     }
   ],

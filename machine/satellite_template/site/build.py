@@ -9,6 +9,10 @@ History is built in ONE git pass over add/delete name-status output, not one
 `ls-tree` per commit (which is O(commits x records) — fine for 147 records,
 hopeless for a million).
 
+`summary.json` carries `version` (the shape of what this site publishes, `v1`
+until a breaking change) and `release` (the newest `data-YYYY.MM.DD` tag the
+build contains, or null).
+
 Run with: python site/build.py
 """
 
@@ -24,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "{{category}}"
 OUT = Path(__file__).resolve().parent
 TRACKED = "data/{{category}}"
+VERSION = "v1"
 
 
 def git(*args: str) -> str:
@@ -34,6 +39,17 @@ def git(*args: str) -> str:
 
 def count_records() -> int:
     return sum(1 for _ in DATA.rglob("*.json"))
+
+
+def latest_release() -> str | None:
+    """The newest data-YYYY.MM.DD tag reachable from HEAD, if any."""
+    result = subprocess.run(
+        ["git", "describe", "--tags", "--abbrev=0", "--match", "data-*"],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    if result.returncode != 0:
+        return None  # no release tag yet
+    return result.stdout.strip() or None
 
 
 def build_history() -> list[dict[str, object]]:
@@ -69,6 +85,8 @@ def main() -> int:
     count = count_records()
     summary = {
         "count": count,
+        "version": VERSION,
+        "release": latest_release(),
         "generated_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

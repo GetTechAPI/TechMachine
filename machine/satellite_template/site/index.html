@@ -2,6 +2,23 @@
 <meta charset="utf-8">
 <title>{{title}} — GetTechAPI</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{description}}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "{{title_json}}",
+  "description": "{{description_json}}",
+  "url": "https://gettechapi.github.io/{{repo}}/",
+  "sameAs": "https://github.com/GetTechAPI/{{repo}}",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "isAccessibleForFree": true,
+  "creator": {"@type": "Organization", "name": "GetTechAPI", "url": "https://github.com/GetTechAPI"},
+  "distribution": [
+    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://gettechapi.github.io/{{repo}}/summary.json"}
+  ]
+}
+</script>
 <style>
   :root { color-scheme: light dark; --fg: #1b1f24; --muted: #666; --bg: #fff; }
   @media (prefers-color-scheme: dark) { :root { --fg: #e6e6e6; --muted: #9aa0a6; --bg: #14171a; } }
@@ -20,6 +37,7 @@
   <p>
     Records live in <code>data/{{category}}/</code> in this repository. Machine-readable
     counts: <a href="summary.json">summary.json</a>, <a href="history.json">history.json</a>.
+    No key is needed; please cache responses.
   </p>
   <p><a href="https://github.com/GetTechAPI/{{repo}}">Repository</a> · <a href="https://gettechapi.github.io/TechAPI/">TechAPI</a></p>
 </main>
