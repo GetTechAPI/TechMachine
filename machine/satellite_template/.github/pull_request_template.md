@@ -9,4 +9,4 @@
 - [ ] Targets `develop`
 - [ ] `python -m app.validate` and `python -m pytest -q` pass locally
 - [ ] Every new or changed record cites at least one public reference in `source_urls`
-- [ ] Sidebar filled in by hand: assignees, labels, milestone, projects
+- [ ] Sidebar filled in by hand (nothing fills it automatically): assignees, labels, milestone, projects

@@ -1,8 +1,8 @@
 name: health
 
-# Manual only. Automation under a personal account got it suspended, so
-# nothing here runs on a schedule or writes to GitHub: the report goes to
-# this run's step summary.
+# Manual only. Nothing here runs on a schedule or writes to GitHub: the
+# report goes to this run's step summary. The standard section reads public
+# repository data, labels, milestones and releases; it needs no extra scope.
 on:
   workflow_dispatch:
 
